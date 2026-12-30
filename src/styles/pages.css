@@ -1,0 +1,112 @@
+@import './base.css';
+
+/* ============ ВНУТРЕННИЕ СТРАНИЦЫ (О нас / Контакты) ============ */
+body.page {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(35, 81, 53, 0.35), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 90% 40%, rgba(109, 111, 48, 0.12), transparent 70%),
+    var(--bg);
+}
+main { padding-top: var(--nav-h); }
+.block { width: min(72rem, 100% - 2.5rem); margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) 0; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; margin: 0; }
+
+.page-hero { width: min(64rem, 100% - 2.5rem); margin: 0 auto; padding: clamp(4rem, 10vw, 8rem) 0 2rem; text-align: center; }
+.page-hero h1 { font-size: clamp(2.2rem, 5.6vw, 4.8rem); line-height: 1.04; text-transform: uppercase; letter-spacing: 0.02em; margin: 0 0 1.6rem; }
+.hero-cta { margin: 2.4rem 0 0; }
+.page-hero .sub, .contact-hero .sub { font-family: var(--f-display); font-style: italic; font-size: clamp(1.15rem, 2vw, 1.6rem); color: var(--ink-dim); margin: 0; }
+
+/* появление */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---- Блок 1 ---- */
+.two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.two-col h2, .team h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); letter-spacing: 0.06em; margin-bottom: 1.6rem; }
+.quote { font-family: var(--f-display); font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.55; color: var(--ink); margin: 0; padding-left: 1.4rem; border-left: 1px solid var(--gold); }
+.spot { margin: 0; position: relative; }
+.spot::before { content: ''; position: absolute; inset: -1.2rem; background: radial-gradient(closest-side, rgba(212, 175, 55, 0.22), transparent); z-index: -1; }
+.spot img { width: 100%; max-height: 38rem; object-fit: cover; border: 1px solid var(--gold-line); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6); }
+
+/* ---- Блок 2: команда ---- */
+.team { text-align: center; }
+.team .tag { margin-bottom: 0.8rem; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 20rem)); justify-content: center; gap: 2.2rem; margin-top: 3rem; }
+.card { padding: 1.8rem 1.4rem 1.6rem; background: linear-gradient(160deg, rgba(24, 19, 15, 0.7), rgba(11, 10, 9, 0.8)); border: 1px solid var(--gold-line); text-align: center; transition: transform 0.4s, border-color 0.4s; }
+.card:hover { transform: translateY(-6px); border-color: var(--gold); }
+.portrait { position: relative; width: min(100%, 15rem); aspect-ratio: 507 / 749; margin: 0 auto 1.4rem; }
+.portrait .photo { position: absolute; left: 16.57%; top: 19.49%; width: 66.07%; height: 64.35%; border-radius: 50%; object-fit: cover; }
+.portrait .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6)); }
+.card h3 { font-size: 1.9rem; letter-spacing: 0.04em; }
+.role { color: var(--gold); font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; margin: 0.5rem 0 1.4rem; }
+.fav { display: flex; gap: 0.9rem; align-items: center; text-align: left; padding-top: 1.2rem; border-top: 1px solid var(--gold-line); }
+.fav img { width: 3.6rem; height: 4.6rem; object-fit: cover; border: 1px solid var(--gold); flex: none; }
+.fav span { display: block; font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 0.2rem; }
+.fav em { font-family: var(--f-display); font-size: 1.1rem; line-height: 1.2; color: var(--ink); }
+
+.cta { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+
+/* ---- Контакты ---- */
+.contact-hero { position: relative; min-height: min(62vh, 34rem); display: grid; align-items: end; overflow: hidden; margin-top: calc(var(--nav-h) * -1); }
+.contact-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: saturate(0.9) brightness(0.55); }
+.contact-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 4%, rgba(11, 10, 9, 0.2) 60%, rgba(11, 10, 9, 0.7)); }
+.contact-hero-inner { position: relative; z-index: 1; width: min(72rem, 100% - 2.5rem); margin: 0 auto; padding: 8rem 0 3rem; }
+.contact-hero h1 { font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1; text-transform: uppercase; margin: 0 0 1rem; }
+
+.contact-cols { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.channel { padding: 1.6rem 0; border-bottom: 1px solid var(--gold-line); }
+.channel:first-child { padding-top: 0; }
+.channel h3 { font-size: 1.6rem; margin-bottom: 0.7rem; }
+.channel p { margin: 0.7rem 0 0; color: var(--ink-dim); }
+.big-link { display: inline-flex; align-items: center; gap: 0.7rem; font-size: 1.05rem; color: var(--gold); border-bottom: 1px solid transparent; transition: border-color 0.3s; }
+.big-link:hover { border-color: var(--gold); }
+.big-link svg { width: 1.3rem; height: 1.3rem; flex: none; }
+
+.form-wrap { padding: clamp(1.4rem, 3vw, 2.4rem); background: linear-gradient(160deg, rgba(24, 19, 15, 0.7), rgba(11, 10, 9, 0.8)); border: 1px solid var(--gold-line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.form-wrap h2 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); letter-spacing: 0.06em; margin-bottom: 1.6rem; }
+form label { display: block; margin-bottom: 1.2rem; }
+form label span { display: block; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+form input, form select, form textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.22); padding: 0.8rem 0.9rem; border-radius: 0; outline: none; transition: border-color 0.3s, box-shadow 0.3s;
+}
+form select option { background: #14110e; }
+form input:focus, form select:focus, form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14); }
+form textarea { resize: vertical; min-height: 8rem; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+form .gild { margin-top: 0.4rem; letter-spacing: 0.24em; }
+form .gild:disabled { opacity: 0.5; cursor: wait; }
+.form-status { min-height: 1.5rem; margin: 1rem 0 0; font-size: 0.88rem; color: var(--ink-dim); }
+.form-status[data-ok='0'] { color: #e8a58a; }
+.form-status[data-ok='1'] { color: var(--gold); }
+
+/* ---- подвал ---- */
+.foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 2rem clamp(1rem, 3.5vw, 3rem); border-top: 1px solid var(--gold-line); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--ink-dim); }
+.foot a:hover { color: var(--gold); }
+
+/* ---- планшет ---- */
+@media (max-width: 960px) {
+  .two-col, .contact-cols { grid-template-columns: 1fr; }
+  .col-visual { order: -1; }
+  .spot img { max-height: 30rem; margin: 0 auto; }
+  .block { padding: clamp(2.2rem, 7vw, 4rem) 0; }
+}
+/* ---- телефон ---- */
+@media (max-width: 600px) {
+  .page-hero { padding-top: 3rem; }
+  .page-hero h1 { font-size: clamp(1.7rem, 8vw, 2.4rem); overflow-wrap: break-word; }
+  .contact-hero { min-height: 52vh; }
+  .contact-hero-inner { padding: 6rem 0 2rem; }
+  .contact-hero h1 { font-size: clamp(1.9rem, 9vw, 2.8rem); overflow-wrap: break-word; }
+  .team-grid { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 1.4rem 1rem 1.3rem; }
+  .form-wrap { padding: 1.2rem 1rem 1.4rem; }
+  .form-wrap h2 { font-size: 1.25rem; }
+  .cta .gild { width: 100%; text-align: center; padding-left: 1rem; padding-right: 1rem; letter-spacing: 0.22em; }
+  .foot { flex-direction: column; gap: 0.5rem; text-align: center; }
+  form .gild { width: 100%; letter-spacing: 0.18em; padding-left: 1rem; padding-right: 1rem; }
+  .big-link { font-size: 0.98rem; word-break: break-word; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

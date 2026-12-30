@@ -1,0 +1,19 @@
+{
+  "name": "art-remake",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ART REMAKE — 3D виртуальная галерея (Three.js + GSAP ScrollTrigger + Vite)",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

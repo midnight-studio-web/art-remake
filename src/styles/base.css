@@ -1,0 +1,109 @@
+/* ============ ART REMAKE — общие стили (все страницы) ============ */
+:root {
+  --bg: #0b0a09;
+  --bg-2: #14110e;
+  --ink: #ece4d3;
+  --ink-dim: #b3a995;
+  --gold: #d4af37;
+  --gold-soft: #c9a64a;
+  --gold-line: rgba(212, 175, 55, 0.32);
+  --forest: #235135;
+  --olive: #6d6f30;
+  --cream: #dcc8ad;
+  --glass: rgba(14, 12, 10, 0.58);
+
+  --f-display: 'Cormorant Garamond', 'Cinzel', 'Times New Roman', serif;
+  --f-latin: 'Cinzel', 'Cormorant Garamond', serif;
+  --f-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--gold); color: #0b0a09; }
+
+/* ---------- шапка ---------- */
+:root { --nav-h: 4.6rem; --gut: clamp(1rem, 3.5vw, 3rem); }
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1rem max(var(--gut), env(safe-area-inset-right)) 1rem max(var(--gut), env(safe-area-inset-left));
+  padding-top: max(1rem, env(safe-area-inset-top));
+  background: linear-gradient(to bottom, rgba(8, 7, 6, 0.88), rgba(8, 7, 6, 0));
+}
+.brand {
+  font-family: var(--f-latin); font-weight: 600; letter-spacing: 0.32em; font-size: 0.95rem;
+  color: var(--gold); margin-right: auto; white-space: nowrap;
+}
+.menu { display: flex; gap: clamp(0.9rem, 2.4vw, 2.2rem); }
+.menu a {
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim);
+  padding: 0.35rem 0; border-bottom: 1px solid transparent; transition: color 0.3s, border-color 0.3s; white-space: nowrap;
+}
+.menu a b { color: var(--gold); font-weight: 400; margin-right: 0.2em; }
+.menu a:hover, .menu a.active { color: var(--ink); border-color: var(--gold-line); }
+
+/* переключатель языка */
+.lang { display: flex; border: 1px solid var(--gold-line); background: rgba(10, 9, 8, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.lang-btn {
+  font: inherit; font-family: var(--f-latin); font-size: 0.7rem; letter-spacing: 0.12em; color: var(--ink-dim);
+  background: transparent; border: 0; padding: 0.42rem 0.62rem; cursor: pointer; transition: color 0.25s, background 0.25s;
+  min-width: 2.2rem;
+}
+.lang-btn + .lang-btn { border-left: 1px solid var(--gold-line); }
+.lang-btn:hover { color: var(--gold); }
+.lang-btn.active { background: var(--gold); color: #0b0a09; }
+
+/* ---------- золотая кнопка ---------- */
+.gild {
+  position: relative; display: inline-block; cursor: pointer;
+  font-family: var(--f-latin); font-weight: 400; letter-spacing: 0.4em; text-transform: uppercase; font-size: 0.8rem;
+  color: var(--gold); background: rgba(10, 9, 8, 0.45);
+  padding: 0.95rem 2rem 0.95rem 2.4rem;
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(10, 9, 8, 0.6), 0 0 0 5px var(--gold-line), 0 0 24px rgba(212, 175, 55, 0.18);
+  transition: color 0.3s, background 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+}
+.gild::after {
+  content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 233, 160, 0.35), transparent);
+  transform: skewX(-18deg); animation: shimmer 3.8s ease-in-out infinite;
+}
+.gild:hover { background: var(--gold); color: #0b0a09; box-shadow: 0 0 0 4px rgba(10,9,8,.6), 0 0 0 5px var(--gold), 0 0 38px rgba(212, 175, 55, 0.45); }
+.gild.big { font-size: 1rem; padding: 1.15rem 2.6rem 1.15rem 3rem; }
+.gild.ghost { border-color: var(--gold-line); color: var(--ink-dim); }
+@keyframes shimmer { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+
+/* ---------- общая типографика ---------- */
+.tag, .kicker {
+  font-family: var(--f-sans); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold);
+  margin: 0 0 1.1rem;
+}
+.rule { height: 1px; background: linear-gradient(to right, var(--gold), transparent); margin: 1.1rem 0; opacity: 0.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gild::after { animation: none; }
+}
+
+/* ---------- планшеты и телефоны: шапка в две строки ---------- */
+@media (max-width: 700px) {
+  :root { --nav-h: 6.4rem; }
+  .nav { flex-wrap: wrap; row-gap: 0.45rem; padding-top: max(0.7rem, env(safe-area-inset-top)); padding-bottom: 0.6rem; }
+  .brand { font-size: 0.82rem; letter-spacing: 0.24em; }
+  .menu { order: 3; width: 100%; justify-content: space-between; gap: 0.4rem; }
+  .menu a { font-size: 0.66rem; letter-spacing: 0.08em; }
+  .menu a b { display: none; }
+  .lang-btn { padding: 0.4rem 0.55rem; min-width: 2.4rem; }
+}
+@media (max-width: 380px) { .brand { font-size: 0.74rem; letter-spacing: 0.18em; } }

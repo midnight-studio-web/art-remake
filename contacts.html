@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Контакты — ART REMAKE</title>
+    <meta name="description" content="На связи с кураторами. Отвечаем быстрее, чем высыхает масляная краска." />
+    <meta name="theme-color" content="#0b0a09" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0a09'/%3E%3Crect x='12' y='12' width='40' height='40' fill='none' stroke='%23d4af37' stroke-width='4'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="page" data-page="contacts">
+    <header class="nav">
+      <a class="brand" href="index.html">ART REMAKE</a>
+      <nav class="menu">
+        <a href="index.html"><b>01.</b> <span data-i18n="ui.nav.gallery">Галерея</span></a>
+        <a href="about.html"><b>02.</b> <span data-i18n="ui.nav.about">Манифест</span></a>
+        <a href="contacts.html" class="active"><b>03.</b> <span data-i18n="ui.nav.contacts">Контакты</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:ui.langAria">
+        <button class="lang-btn" type="button" data-lang="ru">RU</button>
+        <button class="lang-btn" type="button" data-lang="uk">UA</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="contact-hero">
+        <!-- Замените основная заставка -->
+        <img src="/team/contacts-hero-mobile.jpg" alt="" aria-hidden="true" />
+        <div class="contact-hero-inner">
+          <p class="tag" data-i18n="contacts.tag">КОНТАКТЫ</p>
+          <h1 data-i18n="contacts.h1">НА СВЯЗИ С КУРАТОРАМИ</h1>
+          <p class="sub" data-i18n="contacts.sub">Отвечаем быстрее, чем высыхает масляная краска.</p>
+        </div>
+      </section>
+
+      <section class="block contact-cols">
+        <div class="channels reveal">
+          <article class="channel">
+            <h3 data-i18n="contacts.ch1Title">Быстрые вопросы</h3>
+            <a class="big-link" href="https://t.me/ArtRemake_Support" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.3 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8s.7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.3c.3-1.3-.5-1.9-1.3-1.6Zm-3.4 3.6-8.6 7.8-.3 3.6-1.5-4.7 10.4-6.7Z" fill="currentColor"/></svg>
+              <span>Telegram: @ArtRemake_Support</span>
+            </a>
+            <p data-i18n="contacts.ch1Text">Отдел заботы и помощи с навигацией по галерее.</p>
+          </article>
+
+          <article class="channel">
+            <h3 data-i18n="contacts.ch2Title">Для художников и авторов</h3>
+            <a class="big-link" href="mailto:art@artremake.io">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.2 7v10h15.6V7L12 12.2Zm0-2.4L19 7H5l7 2.8Z" fill="currentColor"/></svg>
+              <span>art@artremake.io</span>
+            </a>
+            <p data-i18n="contacts.ch2Text">Присылайте свои портфолио. Мы всегда ищем новые таланты для коллабораций.</p>
+          </article>
+
+          <article class="channel">
+            <h3 data-i18n="contacts.ch3Title">B2B &amp; Партнерство</h3>
+            <a class="big-link" href="mailto:partners@artremake.io">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.2 7v10h15.6V7L12 12.2Zm0-2.4L19 7H5l7 2.8Z" fill="currentColor"/></svg>
+              <span>partners@artremake.io</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="form-wrap reveal">
+          <h2 data-i18n="contacts.formTitle">ОСТАВИТЬ СООБЩЕНИЕ В ГАЛЕРЕЕ</h2>
+          <form id="contactForm" novalidate>
+            <label>
+              <span data-i18n="contacts.name">Имя</span>
+              <input type="text" name="name" autocomplete="name" required placeholder="Как к вам обращаться" data-i18n-attr="placeholder:contacts.namePh" />
+            </label>
+            <label>
+              <span data-i18n="contacts.email">Email</span>
+              <input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" />
+            </label>
+            <label>
+              <span data-i18n="contacts.topic">Тема</span>
+              <select name="topic" required>
+                <option value="0" data-i18n="contacts.topics.0">Вопрос по проекту</option>
+                <option value="1" data-i18n="contacts.topics.1">Хочу коллаборацию</option>
+                <option value="2" data-i18n="contacts.topics.2">B2B</option>
+                <option value="3" data-i18n="contacts.topics.3">Просто выразить респект</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="contacts.message">Сообщение</span>
+              <textarea name="message" rows="6" required placeholder="Расскажите, что у вас на уме…" data-i18n-attr="placeholder:contacts.messagePh"></textarea>
+            </label>
+            <!-- ловушка для спам-ботов: человек это поле не видит -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+            <button class="gild" type="submit" data-i18n="contacts.submit">[ ОТПРАВИТЬ ПОСЛАНИЕ ]</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span data-i18n="ui.footer">© ART REMAKE · Private Digital Exhibition</span>
+      <span><a href="index.html" data-i18n="ui.backToGallery">Вернуться в галерею</a></span>
+    </footer>
+
+    <script type="module" src="/src/pages.js"></script>
+  </body>
+</html>
